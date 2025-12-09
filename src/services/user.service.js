@@ -12,9 +12,9 @@ export const findAllUsers = async () => {
   // return users.map(({password, ...u})=> u)
   const snapshot = await getDocs(collection(db,ruta))
   return snapshot.docs.map(d => {
-    const {password, ...u} = d.data();
-    //return {id:doc.id, ...u}
-    return new UserModel({id:doc.id, ...u})
+    const { password: _, ...u } = d.data();
+    //return {id:d.id, ...u}
+    return new UserModel({ id: d.id, ...u });
   })
 }
  
@@ -24,8 +24,8 @@ export const findUserById = async (id) => {
 
     if(!snap.exists()) return null;
 
-    const {password, ...userData} = snap.data();
-    return new UserModel({id: snap.id, ...userData});
+  const { password: _, ...userData } = snap.data();
+  return new UserModel({ id: snap.id, ...userData });
 }
 
 export async function createUser(data) {
@@ -58,7 +58,7 @@ export async function createUser(data) {
 
   const ref = await addDoc(collection(db, ruta), newUser);
 
-  const { password: _, ...safeUser } = newUser;
+  const { password: __, ...safeUser } = newUser;
   return new UserModel({ id: ref.id, ...safeUser });
 }
 
@@ -86,7 +86,7 @@ export const updateUser = async (id,data) => {
 
   await updateDoc(ref, updated);
 
-  const { password, ...safeUser } = updated;
+  const { password: _, ...safeUser } = updated;
   return { id, ...safeUser };
 }
 
@@ -100,7 +100,7 @@ export async function deleteUser(id) {
 
   await deleteDoc(ref);
 
-  const { password, ...safeUser } = user;
+  const { password: _, ...safeUser } = user;
   return { id, ...safeUser };
 }
 
@@ -121,7 +121,7 @@ export const VerifyCredentials = async (email, password) => {
 
   if(!valid) throw new Error("La contraseña es incorrecta")
 
-  const {password: _ , ...userSafe} = user
-  return {id: userDoc.id, ...userSafe}
+  const { password: __, ...userSafe } = user
+  return { id: userDoc.id, ...userSafe }
 }
 

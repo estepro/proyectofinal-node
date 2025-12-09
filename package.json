@@ -1,12 +1,14 @@
 {
   "name": "proyectofinalnode",
   "version": "1.0.0",
-  "description": "",
+  "description": "Proyecto final Node js",
   "main": "app.js",
   "type": "module",
   "scripts": {
     "start": "node src/app.js",
-    "dev": "node --watch src/app.js"
+    "dev": "node --watch src/app.js",
+  "lint": "eslint \"src/**/*.js\" --fix",
+    "format": "prettier --write \"src/**\""
   },
   "keywords": [],
   "author": "",
@@ -18,5 +20,12 @@
     "express": "^5.1.0",
     "firebase": "^12.6.0",
     "jsonwebtoken": "^9.0.2"
+  }
+  ,
+  "devDependencies": {
+    "eslint": "^8.48.0",
+    "prettier": "^2.8.8",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-import": "^2.27.5"
   }
 }

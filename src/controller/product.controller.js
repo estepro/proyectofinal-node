@@ -26,13 +26,12 @@ export const getProduct = async (req, res) => {
     }
 }
 
-export const createNewProuct = async (req,res)=> {
-    try{
-        const newProduct = await productService.createProduct(req.body)
-        res.status(201).json({mjs:"Producto creado",producto: newProduct});
-    }
-    catch(err){
-        res.status(400).json({msj:"Error al crear un nuevo producto",error: err.message})
+export const createNewProduct = async (req, res) => {
+    try {
+        const newProduct = await productService.createProduct(req.body);
+        res.status(201).json({msj: "Producto creado", producto: newProduct});
+    } catch (err) {
+        res.status(400).json({msj: "Error al crear un nuevo producto", error: err.message});
     }
 }
 
@@ -42,9 +41,9 @@ export const deleteProductById= async (req, res) => {
         const deleted = await productService.deleteProduct(id);
 
         if(!deleted){
-            return res.status(404).json({msj:"No se encontro el prducto a eliminar"});
+            return res.status(404).json({msj:"No se encontro el producto a eliminar"});
         }
-        res.status(200).json({mjs:"Producto eliminado correctamente"});
+        res.status(200).json({msj:"Producto eliminado correctamente"});
     }
     catch(err){
         res.status(500).json({msj:"Error al eliminar el producto",error: err.message});
@@ -57,9 +56,9 @@ export const updateProductById = async (req,res) => {
         const updated = await productService.updateProduct(id, req.body);
 
         if(!updated){
-            return res.status(404).json({msj:"No se encontro el prducto a actualizar"});
+            return res.status(404).json({msj:"No se encontro el producto a actualizar"});
         }
-        res.status(200).json({mjs:"Producto actualizado correctamente"});
+        res.status(200).json({msj:"Producto actualizado correctamente"});
     }
     catch(err){
         res.status(500).json({msj:"Error al actualizar el producto",error: err.message});
